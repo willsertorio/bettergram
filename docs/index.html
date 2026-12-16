@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bettergram — o Instagram do seu jeito no navegador</title>
+  <meta name="description" content="Extensão de Chrome que deixa o Instagram em ordem cronológica, sem anúncios, sem Reels e com um relógio de tempo de uso.">
+  <link rel="icon" href="icon.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f9ff;
+      --card: #ffffff;
+      --text: #14212e;
+      --muted: #5a6b7c;
+      --line: #d9e6f2;
+      --accent: #1f7fd6;
+      --accent-text: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d141c;
+        --card: #151f2a;
+        --text: #e8eef4;
+        --muted: #95a5b5;
+        --line: #26333f;
+        --accent: #4aa3ee;
+        --accent-text: #08131d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    main { max-width: 680px; margin: 0 auto; padding: 56px 20px 72px; }
+    header { text-align: center; margin-bottom: 40px; }
+    header img { width: 88px; height: 88px; border-radius: 20px; }
+    h1 { font-size: 34px; line-height: 1.2; margin: 20px 0 8px; letter-spacing: -0.02em; }
+    .tagline { font-size: 20px; color: var(--muted); margin: 0 0 28px; }
+    .button {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .button:hover { filter: brightness(1.08); }
+    .small { font-size: 14px; color: var(--muted); margin-top: 10px; }
+    h2 { font-size: 22px; margin: 44px 0 14px; letter-spacing: -0.01em; }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 8px 24px;
+    }
+    ul.features { list-style: none; margin: 0; padding: 0; }
+    ul.features li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    ul.features li:last-child { border-bottom: 0; }
+    ol.steps { margin: 0; padding: 8px 0 8px 22px; }
+    ol.steps li { padding: 8px 0 8px 6px; }
+    code {
+      font: 15px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 2px 6px;
+      white-space: nowrap;
+    }
+    p { margin: 12px 0; }
+    a { color: var(--accent); }
+    footer { margin-top: 48px; font-size: 14px; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icon.png" alt="">
+      <h1>Bettergram</h1>
+      <p class="tagline">E se o Instagram voltasse a ser legal?</p>
+      <a class="button" href="bettergram.zip" download>Baixar a extensão (.zip)</a>
+      <p class="small">Grátis · Chrome no computador · versão 0.1.0</p>
+    </header>
+
+    <p>O Bettergram é uma extensão de Chrome que muda o Instagram no navegador para você ver só o que importa e passar menos tempo lá.</p>
+
+    <h2>O que ela faz</h2>
+    <section class="card">
+      <ul class="features">
+        <li>Feed em ordem cronológica, só de quem você segue</li>
+        <li>Sem posts patrocinados</li>
+        <li>Sem a aba de Reels</li>
+        <li>Stories de quem você segue na lateral, no lugar das sugestões</li>
+        <li>Reloginho mostrando quanto tempo você passou ali hoje</li>
+        <li>Ocultar conversas que você não quer ver na caixa de entrada</li>
+      </ul>
+    </section>
+    <p class="small">Cada função pode ser ligada ou desligada clicando no ícone da extensão.</p>
+
+    <h2>Como instalar</h2>
+    <section class="card">
+      <ol class="steps">
+        <li><a href="bettergram.zip" download>Baixe o arquivo</a> e descompacte. Vai aparecer uma pasta chamada <code>bettergram</code>.</li>
+        <li>Guarde essa pasta em um lugar onde ela possa ficar, como Documentos. O Chrome usa a extensão direto dela; se você apagar a pasta, a extensão para de funcionar.</li>
+        <li>No Chrome, digite <code>chrome://extensions</code> na barra de endereço e aperte Enter.</li>
+        <li>Ative o <strong>Modo do desenvolvedor</strong>, no canto superior direito.</li>
+        <li>Clique em <strong>Carregar sem compactação</strong> e escolha a pasta <code>bettergram</code>.</li>
+        <li>Abra ou atualize o <a href="https://www.instagram.com/">instagram.com</a>. Pronto.</li>
+      </ol>
+    </section>
+    <p class="small">O Chrome pode mostrar um aviso sobre extensões em modo desenvolvedor ao abrir. É esperado para extensões instaladas fora da loja.</p>
+
+    <h2>Como atualizar</h2>
+    <p>Baixe o arquivo de novo, substitua o conteúdo da pasta e, em <code>chrome://extensions</code>, clique no ícone de recarregar no cartão do Bettergram.</p>
+
+    <h2>Privacidade</h2>
+    <p>Nada sai do seu computador. A extensão só altera o que aparece na sua tela e guarda suas preferências no próprio Chrome. Para montar a lista de stories, ela pede ao próprio Instagram, com a sua sessão já aberta, a lista de stories de quem você segue.</p>
+    <p id="source" hidden>O código é aberto: <a id="source-link" href="#">veja no GitHub</a>.</p>
+
+    <h2>Bom saber</h2>
+    <p>Funciona com o Instagram em inglês ou português. Como o Instagram muda com frequência, alguma função pode parar de vez em quando até sair uma atualização. Para o efeito ser de verdade, vale desinstalar o app do celular.</p>
+
+    <footer>
+      Projeto pessoal, sem afiliação com o Instagram ou a Meta.
+    </footer>
+  </main>
+
+  <script>
+    // No GitHub Pages (usuario.github.io/repositorio), monta o link para o código-fonte.
+    (function () {
+      var host = location.hostname;
+      var repo = location.pathname.split('/').filter(Boolean)[0];
+      if (!/\.github\.io$/.test(host) || !repo) return;
+      var user = host.replace(/\.github\.io$/, '');
+      document.getElementById('source-link').href = 'https://github.com/' + user + '/' + repo;
+      document.getElementById('source').hidden = false;
+    })();
+  </script>
+</body>
+</html>
