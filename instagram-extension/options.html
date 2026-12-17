@@ -4,118 +4,88 @@
   <meta charset="utf-8">
   <title>Bettergram</title>
   <style>
-    * { box-sizing: border-box; min-width: 0; }
-    html, body { margin: 0; width: 360px; height: 600px; overflow: hidden; background: #4b93e3; }
-    body { font: 14px/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif; }
-    button, input { font: inherit; }
-
-    /* Aberto como página (aba de opções): o cartão fica no centro, com os cantos arredondados. */
-    html.page, html.page body { width: auto; height: auto; overflow: visible; background: #e9eef5; }
-    html.page body { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
-    html.page .pop { border-radius: 26px; box-shadow: 0 30px 70px -20px rgba(20, 50, 90, .45), 0 0 0 1px rgba(255, 255, 255, .25) inset; }
-    @media (prefers-color-scheme: dark) { html.page, html.page body { background: #0e141c; } }
-
-    .pop {
-      --blur: 18px; --glass: .55;
-      --tw: 500; --ts: 14px; --tl: 0em;
-      --dw: 400; --ds: 10px; --do: .65;
-      --hw: 400; --ho: .55; --bw: 500;
-      --tcD: #13202f; --dcD: #13202f;
-      --tcN: #eef3fb; --dcN: #eef3fb;
-      --tc: var(--tcD); --dc: var(--dcD);
-      position: relative; width: 360px; max-width: 100%; height: 600px; overflow: hidden;
-      font-size: 14px; color: #13202f; isolation: isolate;
+    :root { color-scheme: light dark; }
+    body {
+      font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 16px 20px 20px;
+      min-width: 320px;
+      max-width: 520px;
     }
-    .pop.night { --tc: var(--tcN); --dc: var(--dcN); color: #eef3fb; }
-    .pop canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; background: linear-gradient(#4b93e3, #b6daf8); }
-
-    .scroll2 { height: 100%; overflow-y: auto; padding: 18px 14px 16px; scrollbar-width: none; }
-    .scroll2::-webkit-scrollbar { display: none; }
-
-    .top { display: flex; align-items: center; gap: 10px; padding: 4px 6px 16px; color: #fff; text-shadow: 0 1px 8px rgba(0, 40, 90, .25); }
-    .top b { font-size: 20px; font-weight: var(--bw); letter-spacing: -.02em; display: inline-block; transform-origin: 0 50%; white-space: nowrap; }
-    .l { display: inline-block; }
-    .clock { margin-left: auto; font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px; background: rgba(255, 255, 255, .28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .45) inset; text-shadow: none; color: #fff; white-space: nowrap; }
-
-    /* abertura */
-    .pop.intro .l { opacity: 0; }
-    .pop.intro .l.on { opacity: 1; }
-    .pop.intro .card, .pop.intro .clock, .pop.intro .foot { opacity: 0; transform: translateY(14px); transition: none; }
-    .pop.reveal .card, .pop.reveal .clock, .pop.reveal .foot { transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--d, 0s); }
-
-    .card { background: rgba(255, 255, 255, var(--glass)); backdrop-filter: blur(var(--blur)) saturate(1.4); -webkit-backdrop-filter: blur(var(--blur)) saturate(1.4); border-radius: 20px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .6) inset, 0 8px 24px -12px rgba(10, 40, 80, .3); margin-bottom: 12px; overflow: hidden; }
-    .pop.night .card { background: rgba(18, 26, 48, var(--glass)); box-shadow: 0 0 0 1px rgba(255, 255, 255, .12) inset, 0 8px 24px -12px rgba(0, 0, 0, .5); }
-    .card h3 { font-size: 12px; font-weight: var(--hw); margin: 0; padding: 12px 16px 2px; opacity: var(--ho); color: var(--tc); }
-
-    .opt { display: flex; gap: 12px; align-items: center; padding: 11px 16px; cursor: pointer; }
-    .opt + .opt { border-top: 1px solid rgba(20, 40, 70, .08); }
-    .pop.night .opt + .opt { border-color: rgba(255, 255, 255, .08); }
-    .opt span { flex: 1; }
-    .opt strong { display: block; font-weight: var(--tw); font-size: var(--ts); letter-spacing: var(--tl); color: var(--tc); }
-    .opt small { display: block; font-size: var(--ds); font-weight: var(--dw); opacity: var(--do); line-height: 1.35; margin-top: 1px; color: var(--dc); }
-    .pop.nodesc .opt small { display: none; }
-    .pop.nodesc .opt { padding-block: 13px; }
-
-    .sw { appearance: none; -webkit-appearance: none; flex: none; width: 44px; height: 26px; border-radius: 999px; background: rgba(20, 40, 70, .18); position: relative; cursor: pointer; transition: background .25s; margin: 0; }
-    .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, .2); transition: transform .25s cubic-bezier(.3, 1.4, .5, 1); }
-    .sw:checked { background: #2f7ff0; }
-    .sw:checked::after { transform: translateX(18px); }
-    .sw:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-    .pop.night .sw { background: rgba(255, 255, 255, .2); }
-    .pop.night .sw:checked { background: #5aa2ff; }
-
-    .threads { list-style: none; margin: 0; padding: 0 8px; }
-    .threads li { display: flex; align-items: center; gap: 10px; padding: 8px; }
-    .av { width: 30px; height: 30px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #fff; }
-    .threads li span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--tc); }
-    .un { border: 0; background: rgba(20, 40, 70, .08); color: inherit; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .pop.night .un { background: rgba(255, 255, 255, .12); }
-    .un:hover { background: #2f7ff0; color: #fff; }
-    .empty { font-size: 12px; opacity: .65; padding: 4px 16px 8px; margin: 0; color: var(--tc); }
-    .add { display: flex; gap: 6px; padding: 4px 12px 14px; }
-    .add input { flex: 1; border: 0; border-radius: 12px; padding: 9px 12px; font-size: 13px; background: rgba(255, 255, 255, .7); color: #13202f; }
-    .pop.night .add input { background: rgba(255, 255, 255, .1); color: #fff; }
-    .pop.night .add input::placeholder { color: rgba(255, 255, 255, .55); }
-    .add button { border: 0; border-radius: 12px; padding: 0 14px; background: #2f7ff0; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .foot { text-align: center; font-size: 11px; color: #fff; opacity: .85; padding: 2px 0 4px; text-shadow: 0 1px 6px rgba(0, 40, 90, .3); }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
+    h1 { font-size: 17px; margin: 0 0 12px; }
+    h2 { font-size: 14px; margin: 20px 0 6px; }
+    label.toggle { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+    label.toggle input { margin-top: 3px; }
+    .hint { display: block; font-size: 12px; opacity: 0.7; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 6px 0; border-bottom: 1px solid rgba(128, 128, 128, 0.25);
     }
+    li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    li small { opacity: 0.6; }
+    button { font: inherit; padding: 3px 10px; cursor: pointer; }
+    form { display: flex; gap: 8px; margin-top: 10px; }
+    form input { flex: 1; font: inherit; padding: 4px 8px; min-width: 0; }
+    #empty { font-size: 13px; opacity: 0.7; margin: 4px 0; }
   </style>
 </head>
 <body>
-  <div class="pop nodesc intro" id="pop">
-    <canvas id="sky"></canvas>
-    <div class="scroll2">
-      <div class="top">
-        <b id="brand" aria-label="bettergram">bettergram</b>
-        <div class="clock" id="clock" title="Tempo no Instagram hoje">Hoje · 0 min</div>
-      </div>
+  <h1>Bettergram</h1>
 
-      <div class="card">
-        <h3>Feed</h3>
-        <label class="opt"><span><strong>Feed cronológico</strong><small>Abre sempre o "Seguindo" em vez do sugerido.</small></span><input class="sw" type="checkbox" id="followingFeed"></label>
-        <label class="opt"><span><strong>Sem anúncios</strong><small>Remove posts, stories e reels patrocinados.</small></span><input class="sw" type="checkbox" id="blockAds"></label>
-        <label class="opt"><span><strong>Stories na barra lateral</strong><small>No lugar de "Sugestões para você".</small></span><input class="sw" type="checkbox" id="storiesSidebar"></label>
-        <label class="opt"><span><strong>Ocultar aba de Reels</strong><small>Tira o link "Reels" do menu.</small></span><input class="sw" type="checkbox" id="hideReels"></label>
-        <label class="opt"><span><strong>Ocultar botão de mensagens</strong><small>O flutuante do canto inferior direito.</small></span><input class="sw" type="checkbox" id="hideMsgButton"></label>
-        <label class="opt"><span><strong>Relógio de uso</strong><small>Tempo no Instagram hoje. Zera à meia-noite.</small></span><input class="sw" type="checkbox" id="showTimer"></label>
-      </div>
+  <label class="toggle">
+    <input type="checkbox" id="followingFeed">
+    <span>Feed cronológico
+      <span class="hint">Abre sempre o feed "Seguindo" em vez do feed sugerido.</span>
+    </span>
+  </label>
+  <label class="toggle">
+    <input type="checkbox" id="blockAds">
+    <span>Sem anúncios
+      <span class="hint">Remove posts, stories e reels patrocinados.</span>
+    </span>
+  </label>
+  <label class="toggle">
+    <input type="checkbox" id="hideDms">
+    <span>Ocultar conversas
+      <span class="hint">Esconde da caixa de entrada as conversas da lista abaixo.</span>
+    </span>
+  </label>
 
-      <div class="card">
-        <h3>Mensagens</h3>
-        <label class="opt"><span><strong>Ocultar conversas</strong><small>Esconde da caixa de entrada as conversas abaixo.</small></span><input class="sw" type="checkbox" id="hideDms"></label>
-        <ul class="threads" id="threads"></ul>
-        <p class="empty" id="empty" hidden>Nenhuma. Abra uma conversa e clique em "Ocultar conversa".</p>
-        <form class="add" id="add"><input id="name" type="text" placeholder="Nome como aparece na lista" autocomplete="off" aria-label="Nome da conversa"><button type="submit">Ocultar</button></form>
-      </div>
+  <label class="toggle">
+    <input type="checkbox" id="hideReels">
+    <span>Ocultar aba de Reels
+      <span class="hint">Tira o link "Reels" do menu de navegação.</span>
+    </span>
+  </label>
+  <label class="toggle">
+    <input type="checkbox" id="hideMsgButton">
+    <span>Ocultar botão flutuante de mensagens
+      <span class="hint">Tira o botão "Mensagens" do canto inferior direito.</span>
+    </span>
+  </label>
+  <label class="toggle">
+    <input type="checkbox" id="storiesSidebar">
+    <span>Stories na barra lateral
+      <span class="hint">Troca "Sugestões para você" pela lista de stories de quem você segue.</span>
+    </span>
+  </label>
+  <label class="toggle">
+    <input type="checkbox" id="showTimer">
+    <span>Relógio de uso
+      <span class="hint">Mostra no canto superior direito o tempo no Instagram hoje. Zera à meia-noite.</span>
+    </span>
+  </label>
 
-      <div class="foot" id="foot">feito pra respirar</div>
-    </div>
-  </div>
+  <h2>Conversas ocultas</h2>
+  <p id="empty">Nenhuma. Abra uma conversa no Instagram e clique em "Ocultar conversa", no canto superior direito.</p>
+  <ul id="threads"></ul>
 
-  <script src="sky.js"></script>
+  <form id="add">
+    <input id="name" type="text" placeholder="Ou digite o nome como aparece na lista" autocomplete="off">
+    <button type="submit">Ocultar</button>
+  </form>
+
   <script src="options.js"></script>
 </body>
 </html>
