@@ -1,0 +1,98 @@
+{
+  "extDescription": {
+    "message": "Instagram no navegador do seu jeito: feed cronológico, sem anúncios, sem Reels e com um relógio de tempo de uso."
+  },
+  "feed": {
+    "message": "Feed"
+  },
+  "optFollowing": {
+    "message": "Feed cronológico"
+  },
+  "optFollowingDesc": {
+    "message": "Abre sempre o \"Seguindo\" em vez do sugerido."
+  },
+  "optAds": {
+    "message": "Sem anúncios"
+  },
+  "optAdsDesc": {
+    "message": "Remove posts, stories e reels patrocinados."
+  },
+  "optStories": {
+    "message": "Stories na barra lateral"
+  },
+  "optStoriesDesc": {
+    "message": "No lugar de \"Sugestões para você\"."
+  },
+  "optReels": {
+    "message": "Ocultar aba de Reels"
+  },
+  "optReelsDesc": {
+    "message": "Tira o link \"Reels\" do menu."
+  },
+  "optMsgButton": {
+    "message": "Ocultar botão de mensagens"
+  },
+  "optMsgButtonDesc": {
+    "message": "O flutuante do canto inferior direito."
+  },
+  "optTimer": {
+    "message": "Relógio de uso"
+  },
+  "optTimerDesc": {
+    "message": "Tempo no Instagram hoje. Zera à meia-noite."
+  },
+  "messages": {
+    "message": "Mensagens"
+  },
+  "optDms": {
+    "message": "Ocultar conversas"
+  },
+  "optDmsDesc": {
+    "message": "Esconde da caixa de entrada as conversas abaixo."
+  },
+  "threadsEmpty": {
+    "message": "Nenhuma. Abra uma conversa e clique em \"Ocultar conversa\"."
+  },
+  "namePlaceholder": {
+    "message": "Nome como aparece na lista"
+  },
+  "nameLabel": {
+    "message": "Nome da conversa"
+  },
+  "hide": {
+    "message": "Ocultar"
+  },
+  "show": {
+    "message": "Mostrar"
+  },
+  "noName": {
+    "message": "(sem nome)"
+  },
+  "today": {
+    "message": "Hoje"
+  },
+  "timerTitle": {
+    "message": "Tempo no Instagram hoje"
+  },
+  "footTagline": {
+    "message": "feito pra respirar"
+  },
+  "hideThread": {
+    "message": "Ocultar conversa"
+  },
+  "unhideThread": {
+    "message": "Desocultar conversa"
+  },
+  "threadPrompt": {
+    "message": "Nome desta conversa, exatamente como aparece na lista de mensagens:"
+  },
+  "storiesTitle": {
+    "message": "Stories"
+  },
+  "storiesError": {
+    "message": "Não foi possível carregar os stories."
+  },
+  "storiesEmpty": {
+    "message": "Nenhum story agora."
+  }
+}

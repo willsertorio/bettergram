@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Bettergram",
-  "version": "0.1.0",
-  "description": "Instagram no navegador do seu jeito: feed cronológico, sem anúncios, sem Reels e com um relógio de tempo de uso.",
+  "version": "0.2.0",
+  "description": "__MSG_extDescription__",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -50,5 +50,6 @@
   "options_ui": {
     "page": "options.html",
     "open_in_tab": true
-  }
+  },
+  "default_locale": "en"
 }

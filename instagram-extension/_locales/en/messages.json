@@ -1,0 +1,98 @@
+{
+  "extDescription": {
+    "message": "Instagram in your browser, your way: chronological feed, no ads, no Reels and a daily usage clock."
+  },
+  "feed": {
+    "message": "Feed"
+  },
+  "optFollowing": {
+    "message": "Chronological feed"
+  },
+  "optFollowingDesc": {
+    "message": "Always opens Following instead of the suggested feed."
+  },
+  "optAds": {
+    "message": "No ads"
+  },
+  "optAdsDesc": {
+    "message": "Removes sponsored posts, stories and reels."
+  },
+  "optStories": {
+    "message": "Stories in sidebar"
+  },
+  "optStoriesDesc": {
+    "message": "In place of \"Suggested for you\"."
+  },
+  "optReels": {
+    "message": "Hide Reels tab"
+  },
+  "optReelsDesc": {
+    "message": "Removes the Reels link from the menu."
+  },
+  "optMsgButton": {
+    "message": "Hide messages button"
+  },
+  "optMsgButtonDesc": {
+    "message": "The floating one in the bottom right corner."
+  },
+  "optTimer": {
+    "message": "Usage clock"
+  },
+  "optTimerDesc": {
+    "message": "Time on Instagram today. Resets at midnight."
+  },
+  "messages": {
+    "message": "Messages"
+  },
+  "optDms": {
+    "message": "Hide conversations"
+  },
+  "optDmsDesc": {
+    "message": "Hides the conversations below from your inbox."
+  },
+  "threadsEmpty": {
+    "message": "None yet. Open a conversation and click \"Hide conversation\"."
+  },
+  "namePlaceholder": {
+    "message": "Name as shown in the list"
+  },
+  "nameLabel": {
+    "message": "Conversation name"
+  },
+  "hide": {
+    "message": "Hide"
+  },
+  "show": {
+    "message": "Show"
+  },
+  "noName": {
+    "message": "(no name)"
+  },
+  "today": {
+    "message": "Today"
+  },
+  "timerTitle": {
+    "message": "Time on Instagram today"
+  },
+  "footTagline": {
+    "message": "room to breathe"
+  },
+  "hideThread": {
+    "message": "Hide conversation"
+  },
+  "unhideThread": {
+    "message": "Unhide conversation"
+  },
+  "threadPrompt": {
+    "message": "Name of this conversation, exactly as it appears in the message list:"
+  },
+  "storiesTitle": {
+    "message": "Stories"
+  },
+  "storiesError": {
+    "message": "Couldn't load stories."
+  },
+  "storiesEmpty": {
+    "message": "No stories right now."
+  }
+}

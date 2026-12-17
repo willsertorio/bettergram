@@ -34,6 +34,14 @@
     });
   }
 
+  const t = (key) => {
+    try {
+      return chrome.i18n.getMessage(key) || key;
+    } catch (e) {
+      return key; // a extensão foi recarregada e esta aba ainda não
+    }
+  };
+
   const leafText = (el) => (el.childElementCount === 0 ? (el.textContent || '').trim() : '');
 
   // ---------- 1. feed cronológico ("Seguindo") ----------
@@ -209,7 +217,7 @@
     }
     if (!dmButton.isConnected && document.body) document.body.appendChild(dmButton);
     const isHidden = cfg.hiddenThreads.some((t) => t.id === id);
-    dmButton.textContent = isHidden ? 'Desocultar conversa' : 'Ocultar conversa';
+    dmButton.textContent = isHidden ? t('unhideThread') : t('hideThread');
     dmButton.dataset.hidden = isHidden ? '1' : '0';
   }
 
@@ -222,7 +230,7 @@
       list.splice(idx, 1);
     } else {
       const name = window.prompt(
-        'Nome desta conversa, exatamente como aparece na lista de mensagens:',
+        t('threadPrompt'),
         guessThreadName()
       );
       if (name === null) return;
@@ -261,7 +269,7 @@
     if (!timerEl) {
       timerEl = document.createElement('div');
       timerEl.className = 'igx-timer';
-      timerEl.title = 'Tempo no Instagram hoje';
+      timerEl.title = t('timerTitle');
     }
     if (!timerEl.isConnected && document.body) document.body.appendChild(timerEl);
     const text = formatTime(usage.seconds + pending);
@@ -461,13 +469,13 @@
     storiesEl.textContent = '';
     const title = document.createElement('div');
     title.className = 'igx-stories-title';
-    title.textContent = 'Stories';
+    title.textContent = t('storiesTitle');
     storiesEl.appendChild(title);
 
     if (tray.error || !tray.items.length) {
       const msg = document.createElement('div');
       msg.className = 'igx-stories-empty';
-      msg.textContent = tray.error ? 'Não foi possível carregar os stories.' : 'Nenhum story agora.';
+      msg.textContent = tray.error ? t('storiesError') : t('storiesEmpty');
       storiesEl.appendChild(msg);
       return;
     }
